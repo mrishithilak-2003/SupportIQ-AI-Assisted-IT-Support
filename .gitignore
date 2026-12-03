@@ -1,0 +1,25 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*credential*
+
+# Flowise / n8n application data
+.flowise/
+n8n_data/
+flowise_data/
+open-webui/
+*.sqlite
+*.sqlite3
+*.db
+
+# Local uploads, logs and runtime output
+node_modules/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

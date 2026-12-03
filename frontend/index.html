@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+        name="description"
+        content="SupportIQ - AI-assisted IT support and technical issue investigation."
+    />
+
+    <title>SupportIQ | IT Support</title>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- =====================================================
+             TOP BAR
+        ====================================================== -->
+        <header class="topbar">
+
+            <a class="brand" href="#" aria-label="SupportIQ home">
+
+                <div class="brand-mark">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="brand-copy">
+                    <div class="brand-name">SupportIQ</div>
+                    <div class="brand-subtitle">
+                        AI-Assisted IT Support
+                    </div>
+                </div>
+
+            </a>
+
+
+            <div class="environment-badge">
+                <span class="badge-dot"></span>
+                Local workspace
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+        <section class="page-header">
+
+            <div class="page-kicker">
+                IT SUPPORT
+            </div>
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <h1>
+                        Technical issue investigation
+                    </h1>
+
+                    <p>
+                        Describe what happened in your own words.
+                        SupportIQ will use the support knowledge base to
+                        recommend investigation steps and determine whether
+                        the issue should be escalated.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             MAIN WORKSPACE
+        ====================================================== -->
+        <main class="workspace">
+
+
+            <!-- =================================================
+                 REQUEST PANEL
+            ================================================== -->
+            <section class="panel request-panel">
+
+                <div class="panel-title">
+
+                    <div class="panel-index">
+                        01
+                    </div>
+
+                    <div>
+                        <span class="panel-kicker">
+                            SUPPORT REQUEST
+                        </span>
+
+                        <h2>
+                            Tell us what happened
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Problem -->
+                <div class="field">
+
+                    <div class="field-header">
+
+                        <label for="issueDescription">
+                            Problem description
+                            <span class="required">*</span>
+                        </label>
+
+                        <span id="charCount">
+                            0 / 1000
+                        </span>
+
+                    </div>
+
+                    <textarea
+                        id="issueDescription"
+                        maxlength="1000"
+                        placeholder="Example: My application is not opening after deployment. I started seeing the issue after the latest release..."
+                    ></textarea>
+
+                    <div class="field-help">
+                        Include symptoms, error messages, recent changes,
+                        or anything you have already tried.
+                    </div>
+
+                </div>
+
+
+                <!-- Context grid -->
+                <div class="context-grid">
+
+                    <!-- Environment -->
+                    <div class="field">
+
+                        <label for="environment">
+                            Environment
+                        </label>
+
+                        <select id="environment">
+
+                            <option value="Not specified">
+                                Not specified
+                            </option>
+
+                            <option value="Production">
+                                Production
+                            </option>
+
+                            <option value="UAT">
+                                UAT
+                            </option>
+
+                            <option value="Development">
+                                Development
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Service -->
+                    <div class="field">
+
+                        <label for="serviceName">
+                            Application / Service
+                            <span class="optional">
+                                Optional
+                            </span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="serviceName"
+                            maxlength="100"
+                            placeholder="e.g. Internal Portal"
+                        />
+
+                    </div>
+
+                </div>
+
+
+                <!-- Technical area -->
+                <div class="field">
+
+                    <label for="technicalArea">
+                        Technical area
+                        <span class="optional">
+                            Optional
+                        </span>
+                    </label>
+
+                    <select id="technicalArea">
+
+                        <option value="Not sure">
+                            Not sure — let SupportIQ assess it
+                        </option>
+
+                        <option value="Application">
+                            Application
+                        </option>
+
+                        <option value="API / HTTP">
+                            API / HTTP
+                        </option>
+
+                        <option value="Database">
+                            Database
+                        </option>
+
+                        <option value="Network">
+                            Network
+                        </option>
+
+                        <option value="Cloud / DevOps">
+                            Cloud / DevOps
+                        </option>
+
+                        <option value="Docker / Containers">
+                            Docker / Containers
+                        </option>
+
+                        <option value="Development Tools">
+                            Development Tools
+                        </option>
+
+                    </select>
+
+                    <div class="field-help">
+                        You can leave this as “Not sure”.
+                        SupportIQ will still investigate the issue.
+                    </div>
+
+                </div>
+
+
+                <!-- Example requests -->
+                <div class="examples">
+
+                    <div class="examples-heading">
+                        Common requests
+                    </div>
+
+                    <div class="example-list">
+
+                        <button
+                            type="button"
+                            class="example-chip"
+                            data-example="My Docker container keeps restarting. What should I check?"
+                        >
+                            Docker container restarting
+                        </button>
+
+                        <button
+                            type="button"
+                            class="example-chip"
+                            data-example="My VS Code is not opening. What should I check?"
+                        >
+                            VS Code not opening
+                        </button>
+
+                        <button
+                            type="button"
+                            class="example-chip"
+                            data-example="Production application is down after deployment. What should I check?"
+                        >
+                            Production application down
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Action -->
+                <button
+                    type="button"
+                    id="submitBtn"
+                    class="primary-button"
+                >
+
+                    <span class="button-text">
+                        Analyze issue
+                    </span>
+
+                    <span class="button-loader"></span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- Safety note -->
+                <div class="support-note">
+
+                    <div class="note-icon">
+                        i
+                    </div>
+
+                    <p>
+                        SupportIQ provides investigation guidance.
+                        Production changes must be reviewed by an
+                        authorized IT support engineer.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ANALYSIS PANEL
+            ================================================== -->
+            <section class="panel analysis-panel">
+
+                <div class="panel-title">
+
+                    <div class="panel-title-left">
+
+                        <div class="panel-index">
+                            02
+                        </div>
+
+                        <div>
+                            <span class="panel-kicker">
+                                AI INVESTIGATION
+                            </span>
+
+                            <h2>
+                                Support analysis
+                            </h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-status">
+                        <span class="ai-dot"></span>
+                        AI
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     EMPTY STATE
+                ============================================== -->
+                <div
+                    id="emptyState"
+                    class="analysis-state"
+                >
+
+                    <div class="state-symbol">
+                        +
+                    </div>
+
+                    <h3>
+                        Ready for an issue
+                    </h3>
+
+                    <p>
+                        Submit a support request and the investigation
+                        results will appear here.
+                    </p>
+
+                </div>
+
+
+                <!-- =============================================
+                     LOADING STATE
+                ============================================== -->
+                <div
+                    id="loadingState"
+                    class="analysis-state hidden"
+                >
+
+                    <div class="loading-spinner"></div>
+
+                    <h3>
+                        Investigating issue
+                    </h3>
+
+                    <p>
+                        SupportIQ is searching the knowledge base and
+                        preparing troubleshooting guidance.
+                    </p>
+
+                </div>
+
+
+                <!-- =============================================
+                     RESULT STATE
+                ============================================== -->
+                <div
+                    id="resultState"
+                    class="analysis-result hidden"
+                >
+
+                    <!-- Completion line -->
+                    <div class="completion-row">
+
+                        <span class="completion-status">
+                            Analysis completed
+                        </span>
+
+                        <span class="completion-time">
+                            SupportIQ
+                        </span>
+
+                    </div>
+
+
+                    <!-- Request context -->
+                    <div class="result-section">
+
+                        <div class="result-label">
+                            REQUEST CONTEXT
+                        </div>
+
+                        <div
+                            id="requestContext"
+                            class="context-tags"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- Recommended investigation -->
+                    <div class="result-section answer-section">
+
+                        <div class="result-label">
+                            RECOMMENDED INVESTIGATION
+                        </div>
+
+                        <div
+                            id="aiAnswer"
+                            class="answer-content"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- Decision -->
+                    <div class="decision-card" id="decisionCard">
+
+    <div class="decision-top">
+
+        <div>
+
+            <div class="result-label">
+                SUPPORT DECISION
+            </div>
+
+            <div class="decision-title">
+                Escalation status
+            </div>
+
+        </div>
+
+        <span
+            id="escalationBadge"
+            class="status-badge"
+        >
+            No Escalation
+        </span>
+
+    </div>
+
+
+    <p
+        id="escalationReason"
+        class="decision-text"
+    >
+        Standard troubleshooting guidance is available.
+        Escalation is not currently recommended by the workflow.
+    </p>
+
+
+    <div
+        id="escalationWarning"
+        class="escalation-warning hidden"
+    >
+
+        <span class="warning-symbol">
+            !
+        </span>
+
+        <div>
+            <strong>IT support attention required</strong>
+
+            <p>
+                This request has been marked for escalation.
+                An authorized IT support engineer should validate
+                the situation before taking action.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+                    <!-- Original request -->
+                    <div class="result-section original-request">
+
+                        <div class="result-label">
+                            ORIGINAL REQUEST
+                        </div>
+
+                        <p id="userQuestion"></p>
+
+                    </div>
+
+
+                    <!-- Human validation -->
+                    <div class="human-validation">
+
+    <div class="note-icon">
+        i
+    </div>
+
+    <p>
+        <strong>AI guidance is advisory</strong> and may be incomplete
+        or incorrect. Verify relevant logs, configuration, system
+        impact, and other critical information before taking action.
+        <strong>Production changes must be reviewed and approved by
+        an authorized IT support engineer.</strong>
+    </p>
+
+</div>
+
+
+                    <!-- New request -->
+                    <button
+                        type="button"
+                        id="newRequestBtn"
+                        class="secondary-button"
+                    >
+                        Start new request
+                    </button>
+
+                </div>
+
+
+                <!-- =============================================
+                     ERROR STATE
+                ============================================== -->
+                <div
+                    id="errorState"
+                    class="analysis-state error-state hidden"
+                >
+
+                    <div class="error-symbol">
+                        !
+                    </div>
+
+                    <h3>
+                        Request could not be processed
+                    </h3>
+
+                    <p id="errorMessage">
+                        Please check the support workflow and try again.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+        <footer class="footer">
+
+            <div>
+                <strong>SupportIQ</strong>
+                <span>AI-Assisted IT Support</span>
+            </div>
+
+            <div>
+                Human-in-the-loop support workflow
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
